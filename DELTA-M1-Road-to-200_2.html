@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DELTA M1 · Road to 200</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070617; --bg2:#0e0c2b; --bg3:#14123a;
+  --surface:rgba(255,255,255,.045);
+  --surface2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.10);
+  --text:#f6f4ff; --muted:#a7a4cf; --muted2:#76739c;
+  --t3:#00e9d6; --t4:#ff4f9e; --t5:#ffb02e; --p1:#9d6bff; --p2:#54f08a;
+  --good:#42e6a4; --bad:#ff5d6c;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.7);
+  --r:22px;
+  --display:'Unbounded',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); color:var(--text); line-height:1.5;
+  background:
+    radial-gradient(1200px 700px at 12% -8%, rgba(157,107,255,.22), transparent 55%),
+    radial-gradient(1100px 700px at 92% 0%, rgba(0,233,214,.16), transparent 55%),
+    radial-gradient(1000px 800px at 50% 110%, rgba(255,79,158,.14), transparent 55%),
+    linear-gradient(160deg,var(--bg),var(--bg2) 55%,var(--bg3));
+  background-attachment:fixed; min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
+.wrap{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:22px 20px 90px}
+
+/* ---------- top bar ---------- */
+.bar{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:34px}
+.brand{display:flex; align-items:center; gap:13px; cursor:pointer}
+.crest{width:46px; height:46px; border-radius:14px; flex:none; display:grid; place-items:center;
+  font-family:var(--display); font-weight:900; font-size:19px; color:#0a0a1f;
+  background:conic-gradient(from 200deg,var(--t3),var(--p1),var(--t4),var(--t5),var(--t3));
+  box-shadow:0 0 26px rgba(157,107,255,.55), inset 0 0 0 2px rgba(255,255,255,.18);}
+.brand h1{font-family:var(--display); font-weight:800; font-size:18px; letter-spacing:.5px; line-height:1}
+.brand p{font-size:11.5px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-top:3px}
+.xpchip{display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--line);
+  padding:9px 15px; border-radius:40px; backdrop-filter:blur(8px); cursor:pointer; transition:.25s}
+.xpchip:hover{border-color:rgba(255,255,255,.25); transform:translateY(-1px)}
+.xpchip b{font-family:var(--display); font-weight:700; font-size:15px;
+  background:linear-gradient(90deg,var(--t5),var(--t4)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+.xpchip span{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px}
+
+/* ---------- screens ---------- */
+.screen{display:none; animation:fade .5s ease both}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+.rise{opacity:0; animation:fade .6s ease forwards}
+
+/* ---------- hero ---------- */
+.hero{text-align:center; padding:30px 10px 8px}
+.kicker{display:inline-block; font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--muted);
+  border:1px solid var(--line); padding:7px 16px; border-radius:40px; margin-bottom:22px; background:var(--surface)}
+.hero h2{font-family:var(--display); font-weight:900; font-size:clamp(38px,8vw,76px); line-height:.96; letter-spacing:-1px}
+.hero h2 .g{background:linear-gradient(100deg,var(--t3),var(--p1) 40%,var(--t4) 72%,var(--t5)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 4px 30px rgba(157,107,255,.4))}
+.hero p{max-width:560px; margin:20px auto 0; color:var(--muted); font-size:16px}
+
+/* goal meter */
+.goal{max-width:620px; margin:34px auto 0; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r); padding:20px 22px; backdrop-filter:blur(10px); box-shadow:var(--shadow)}
+.goal .top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:13px}
+.goal .top span{font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted)}
+.goal .top b{font-family:var(--display); font-size:22px; font-weight:800}
+.track{height:16px; border-radius:40px; background:rgba(0,0,0,.35); overflow:hidden; position:relative; border:1px solid var(--line)}
+.fill{height:100%; width:0; border-radius:40px; transition:width 1.1s cubic-bezier(.2,.9,.2,1);
+  background:linear-gradient(90deg,var(--t3),var(--p2) 30%,var(--t5) 60%,var(--t4)); box-shadow:0 0 18px rgba(255,176,46,.5)}
+.goal small{display:block; margin-top:11px; color:var(--muted2); font-size:12.5px}
+
+/* mode cards */
+.modes{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:30px 0 14px}
+.mode{position:relative; text-align:left; cursor:pointer; border:1px solid var(--line); border-radius:var(--r);
+  padding:24px 22px 26px; background:var(--surface); overflow:hidden; transition:.3s; backdrop-filter:blur(8px)}
+.mode:hover{transform:translateY(-6px); border-color:rgba(255,255,255,.28)}
+.mode .ic{font-size:30px; margin-bottom:14px; filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+.mode h3{font-family:var(--display); font-weight:700; font-size:19px; margin-bottom:7px}
+.mode p{color:var(--muted); font-size:13.5px}
+.mode .glow{position:absolute; inset:auto -40% -60% -40%; height:160px; filter:blur(50px); opacity:.5; transition:.3s}
+.mode:hover .glow{opacity:.85}
+.mode.m-flash .glow{background:var(--t3)} .mode.m-quiz .glow{background:var(--t4)} .mode.m-rules .glow{background:var(--t5)}
+.mode .tagn{position:absolute; top:18px; right:18px; font-size:11px; color:var(--muted2); letter-spacing:1px}
+
+/* section grid */
+.shead{display:flex; align-items:center; gap:12px; margin:38px 4px 18px}
+.shead h3{font-family:var(--display); font-weight:700; font-size:17px}
+.shead .ln{flex:1; height:1px; background:var(--line)}
+.secgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px}
+.sec{position:relative; cursor:pointer; border:1px solid var(--line); border-radius:18px; padding:20px;
+  background:var(--surface); overflow:hidden; transition:.28s; display:flex; gap:16px; align-items:center}
+.sec:hover{transform:translateY(-4px) scale(1.01)}
+.sec .badge{width:54px; height:54px; flex:none; border-radius:15px; display:grid; place-items:center;
+  font-family:var(--display); font-weight:900; font-size:18px; color:#08081a}
+.sec .meta .code{font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:3px}
+.sec .meta h4{font-size:15px; font-weight:700; line-height:1.25}
+.sec .meta .count{font-size:12px; color:var(--muted2); margin-top:6px}
+.sec .edge{position:absolute; left:0; top:0; bottom:0; width:5px}
+.sec.all .badge{background:conic-gradient(from 160deg,var(--t3),var(--p1),var(--t4),var(--t5),var(--p2),var(--t3)); color:#fff}
+
+/* ---------- player generic ---------- */
+.pbar{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:22px}
+.back{display:inline-flex; align-items:center; gap:8px; cursor:pointer; color:var(--muted); font-weight:600; font-size:14px;
+  border:1px solid var(--line); padding:9px 15px; border-radius:40px; background:var(--surface); transition:.2s}
+.back:hover{color:var(--text); border-color:rgba(255,255,255,.3)}
+.ptitle{font-family:var(--display); font-weight:700; font-size:15px; text-align:right}
+.ptitle small{display:block; color:var(--muted); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; font-family:var(--body); margin-bottom:2px}
+.prog{height:8px; border-radius:40px; background:rgba(0,0,0,.35); overflow:hidden; margin-bottom:26px; border:1px solid var(--line)}
+.prog i{display:block; height:100%; width:0; border-radius:40px; transition:width .4s ease}
+
+/* flashcard */
+.fcStage{perspective:1600px; max-width:680px; margin:0 auto}
+.fcard{position:relative; width:100%; min-height:340px; cursor:pointer; transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute; inset:0; backface-visibility:hidden; border-radius:26px; padding:38px 34px;
+  display:flex; flex-direction:column; justify-content:center; border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--surface2),var(--surface)); backdrop-filter:blur(12px); box-shadow:var(--shadow); overflow:auto}
+.face .lab{position:absolute; top:22px; left:26px; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted)}
+.face .hint{position:absolute; bottom:18px; left:0; right:0; text-align:center; font-size:11.5px; color:var(--muted2); letter-spacing:1px}
+.front .q{font-family:var(--display); font-weight:600; font-size:23px; line-height:1.28; text-align:center}
+.front .tg{text-align:center; margin-top:16px; font-size:12px; color:var(--muted); letter-spacing:1px}
+.back{transform:rotateY(180deg)}
+.back .a{font-size:16px; line-height:1.6}
+.back .a b{color:var(--text)}
+.back .a ul{list-style:none; margin-top:6px}
+.back .a li{padding:7px 0 7px 22px; position:relative; border-bottom:1px solid rgba(255,255,255,.05); font-size:15px}
+.back .a li:before{content:"▸"; position:absolute; left:0; color:var(--muted)}
+.back .a .ex{margin-top:14px; padding:13px 15px; border-radius:14px; background:rgba(0,0,0,.28); border:1px solid var(--line); font-style:italic; color:var(--muted)}
+.fcBtns{display:flex; gap:14px; max-width:680px; margin:24px auto 0}
+.fbtn{flex:1; cursor:pointer; border:none; border-radius:16px; padding:17px; font-family:var(--body); font-weight:700; font-size:15px;
+  transition:.2s; color:#08081a}
+.fbtn:hover{transform:translateY(-2px)}
+.fbtn.again{background:rgba(255,255,255,.1); color:var(--text); border:1px solid var(--line)}
+.fbtn.got{background:linear-gradient(90deg,var(--good),var(--p2)); box-shadow:0 14px 30px -10px rgba(66,230,164,.6)}
+
+/* quiz */
+.qStage{max-width:760px; margin:0 auto}
+.qScore{display:flex; gap:12px; margin-bottom:22px; justify-content:center}
+.pill{display:flex; flex-direction:column; align-items:center; gap:2px; background:var(--surface); border:1px solid var(--line);
+  padding:11px 20px; border-radius:16px; min-width:92px}
+.pill b{font-family:var(--display); font-weight:700; font-size:20px}
+.pill span{font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted)}
+.pill.streak b{background:linear-gradient(90deg,var(--t5),var(--t4)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+.qcard{border:1px solid var(--line); border-radius:24px; padding:30px 28px; background:linear-gradient(160deg,var(--surface2),var(--surface)); backdrop-filter:blur(12px); box-shadow:var(--shadow)}
+.qtag{font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:14px}
+.scen{font-size:14px; color:var(--muted); background:rgba(0,0,0,.25); border-left:3px solid var(--line); padding:12px 15px; border-radius:0 12px 12px 0; margin-bottom:18px; line-height:1.55}
+.qtext{font-family:var(--display); font-weight:600; font-size:20px; line-height:1.35; margin-bottom:24px}
+.opts{display:flex; flex-direction:column; gap:12px}
+.opt{position:relative; text-align:left; cursor:pointer; border:1.5px solid var(--line); border-radius:15px; padding:16px 18px 16px 54px;
+  background:var(--surface); font-family:var(--body); font-size:15px; color:var(--text); transition:.18s; line-height:1.45}
+.opt:hover:not(.locked){border-color:rgba(255,255,255,.35); transform:translateX(3px)}
+.opt .key{position:absolute; left:15px; top:50%; transform:translateY(-50%); width:26px; height:26px; border-radius:8px;
+  border:1.5px solid var(--line); display:grid; place-items:center; font-weight:700; font-size:13px; color:var(--muted); transition:.18s}
+.opt.locked{cursor:default}
+.opt.correct{border-color:var(--good); background:rgba(66,230,164,.12)}
+.opt.correct .key{background:var(--good); color:#04140d; border-color:var(--good)}
+.opt.wrong{border-color:var(--bad); background:rgba(255,93,108,.1)}
+.opt.wrong .key{background:var(--bad); color:#1a0608; border-color:var(--bad)}
+.expl{margin-top:20px; border-radius:16px; padding:0 18px; max-height:0; overflow:hidden; opacity:0;
+  border:1px solid transparent; transition:.4s ease}
+.expl.show{max-height:340px; opacity:1; padding:16px 18px; background:rgba(0,0,0,.28); border-color:var(--line)}
+.expl .h{font-weight:800; font-size:13px; letter-spacing:1px; text-transform:uppercase; margin-bottom:7px; display:flex; align-items:center; gap:8px}
+.expl p{font-size:14.5px; color:#e7e4ff; line-height:1.6}
+.qnext{display:flex; justify-content:flex-end; margin-top:22px}
+.btn{cursor:pointer; border:none; border-radius:14px; padding:15px 30px; font-family:var(--body); font-weight:700; font-size:15px;
+  color:#08081a; background:linear-gradient(90deg,var(--t3),var(--p1)); box-shadow:0 14px 30px -10px rgba(157,107,255,.6); transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.08); color:var(--text); border:1px solid var(--line); box-shadow:none}
+.btn[disabled]{opacity:.4; cursor:not-allowed; transform:none}
+
+/* round summary */
+.sumCard{max-width:560px; margin:0 auto; text-align:center; border:1px solid var(--line); border-radius:26px;
+  padding:44px 32px; background:linear-gradient(160deg,var(--surface2),var(--surface)); box-shadow:var(--shadow)}
+.sumCard .big{font-family:var(--display); font-weight:900; font-size:64px; line-height:1;
+  background:linear-gradient(100deg,var(--t3),var(--t5),var(--t4)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+.sumCard h3{font-family:var(--display); font-size:22px; margin:16px 0 6px}
+.sumCard p{color:var(--muted); margin-bottom:26px}
+.sumStats{display:flex; gap:14px; justify-content:center; margin-bottom:28px; flex-wrap:wrap}
+.sumBtns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+
+/* rules / reference */
+.ruleWrap{display:flex; flex-direction:column; gap:18px; max-width:820px; margin:0 auto}
+.rblock{border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--surface); backdrop-filter:blur(8px)}
+.rblock .rh{padding:18px 22px; display:flex; gap:14px; align-items:center; cursor:pointer}
+.rblock .rh .bd{width:42px; height:42px; flex:none; border-radius:12px; display:grid; place-items:center; font-family:var(--display); font-weight:900; color:#08081a; font-size:15px}
+.rblock .rh .tx h4{font-family:var(--display); font-weight:700; font-size:15px}
+.rblock .rh .tx span{font-size:11.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted)}
+.rblock .rh .arr{margin-left:auto; color:var(--muted); transition:.3s; font-size:18px}
+.rblock.open .rh .arr{transform:rotate(90deg)}
+.rbody{max-height:0; overflow:hidden; transition:max-height .45s ease}
+.rblock.open .rbody{max-height:2400px}
+.rbody .inner{padding:0 22px 22px}
+.formula{margin-bottom:16px; padding:16px 18px; border-radius:14px; border:1px dashed var(--line); background:rgba(0,0,0,.25);
+  font-family:var(--display); font-weight:600; font-size:15px; text-align:center; line-height:1.5}
+.golden li,.warn li{list-style:none; padding:9px 0 9px 26px; position:relative; font-size:14.5px; border-bottom:1px solid rgba(255,255,255,.05); line-height:1.5}
+.golden li:before{content:"★"; position:absolute; left:0; color:var(--t5)}
+.warn li:before{content:"✗"; position:absolute; left:0; color:var(--bad); font-weight:800}
+.warn .lh,.golden .lh{font-weight:800; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin:14px 0 4px}
+
+/* toast / xp pop */
+.pop{position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(30px); z-index:50;
+  background:linear-gradient(90deg,var(--t5),var(--t4)); color:#1a0510; font-weight:800; padding:13px 26px; border-radius:40px;
+  box-shadow:0 18px 40px -10px rgba(255,79,158,.6); opacity:0; transition:.35s; font-family:var(--display); font-size:15px; pointer-events:none}
+.pop.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+.foot{text-align:center; margin-top:60px; color:var(--muted2); font-size:12px; letter-spacing:.5px}
+.reset{color:var(--muted2); text-decoration:underline; cursor:pointer; background:none; border:none; font-size:12px; font-family:var(--body)}
+
+@media (max-width:760px){
+  .modes{grid-template-columns:1fr}
+  .hero h2{font-size:clamp(34px,11vw,54px)}
+  .face{padding:30px 22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="brand" onclick="go('home')">
+      <div class="crest">Δ</div>
+      <div><h1>DELTA M1</h1><p>Road to 200</p></div>
+    </div>
+    <div class="xpchip" onclick="go('home')">
+      <span>XP</span><b id="xpVal">0</b>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="hero">
+      <span class="kicker rise">Cambridge · Module 1 · Mastery Engine</span>
+      <h2 class="rise" style="animation-delay:.05s">Train every<br><span class="g">answer</span> to perfection.</h2>
+      <p class="rise" style="animation-delay:.12s">The whole Memorization Booklet, turned into flashcards and exam style situations. Drill the formulas, lock in the wording, and walk into the exam ready.</p>
+      <div class="goal rise" style="animation-delay:.18s">
+        <div class="top"><span>Mastery toward your goal</span><b><span id="goalNow">0</span> / 200</b></div>
+        <div class="track"><div class="fill" id="goalFill"></div></div>
+        <small id="goalMsg">Every correct answer and every card you master pushes the meter up.</small>
+      </div>
+    </div>
+
+    <div class="modes rise" style="animation-delay:.24s">
+      <button class="mode m-flash" onclick="openMode('flash')">
+        <span class="tagn" id="cntFlash"></span><div class="glow"></div>
+        <div class="ic">🃏</div><h3>Flashcards</h3>
+        <p>Flip through every bank in the booklet. Mark what you know, recycle what you don't.</p>
+      </button>
+      <button class="mode m-quiz" onclick="openMode('quiz')">
+        <span class="tagn" id="cntQuiz"></span><div class="glow"></div>
+        <div class="ic">⚔️</div><h3>Challenge</h3>
+        <p>Exam style situations. Choose the correct Cambridge answer and get instant feedback.</p>
+      </button>
+      <button class="mode m-rules" onclick="openMode('rules')">
+        <div class="glow"></div>
+        <div class="ic">📜</div><h3>Golden Rules</h3>
+        <p>The formulas, house style and traps to avoid for each task. Fast visual revision.</p>
+      </button>
+    </div>
+
+    <div class="shead"><h3 id="pickHd">Pick a section to begin</h3><div class="ln"></div></div>
+    <div class="secgrid" id="secGrid"></div>
+
+    <div class="foot">
+      Built from your DELTA M1 Memorization Booklet · Paper 1 Tasks 3, 4, 5 · Paper 2 Tasks 1, 2<br>
+      <button class="reset" onclick="resetAll()">reset all progress</button>
+    </div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="flash" class="screen">
+    <div class="pbar">
+      <span class="back" onclick="go('home')">← back</span>
+      <div class="ptitle"><small>Flashcards</small><span id="fcTitle"></span></div>
+    </div>
+    <div class="prog"><i id="fcProg"></i></div>
+    <div class="fcStage">
+      <div class="fcard" id="fcard" onclick="flipCard()">
+        <div class="face front">
+          <div class="lab" id="fcLab"></div>
+          <div class="q" id="fcQ"></div>
+          <div class="tg" id="fcTg"></div>
+          <div class="hint">tap to reveal</div>
+        </div>
+        <div class="face back">
+          <div class="lab">Answer</div>
+          <div class="a" id="fcA"></div>
+          <div class="hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+    <div class="fcBtns">
+      <button class="fbtn again" onclick="markCard(false)">↻ Review again</button>
+      <button class="fbtn got" onclick="markCard(true)">✓ Got it</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="screen">
+    <div class="pbar">
+      <span class="back" onclick="go('home')">← back</span>
+      <div class="ptitle"><small>Challenge</small><span id="qzTitle"></span></div>
+    </div>
+    <div class="prog"><i id="qzProg"></i></div>
+    <div class="qStage">
+      <div class="qScore">
+        <div class="pill"><b id="qScoreV">0</b><span>Score</span></div>
+        <div class="pill streak"><b id="qStreakV">0</b><span>Streak 🔥</span></div>
+        <div class="pill"><b id="qNumV">1</b><span>Question</span></div>
+      </div>
+      <div class="qcard" id="qCard"></div>
+      <div class="qnext">
+        <button class="btn" id="qNextBtn" onclick="nextQ()" disabled>Choose an answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="summary" class="screen">
+    <div class="sumCard">
+      <div class="big" id="sumPct">0%</div>
+      <h3 id="sumTitle">Round complete</h3>
+      <p id="sumSub"></p>
+      <div class="sumStats">
+        <div class="pill"><b id="sumCorrect">0</b><span>Correct</span></div>
+        <div class="pill"><b id="sumTotal">0</b><span>Questions</span></div>
+        <div class="pill streak"><b id="sumBest">0</b><span>Best streak</span></div>
+        <div class="pill"><b id="sumXp">0</b><span>XP earned</span></div>
+      </div>
+      <div class="sumBtns">
+        <button class="btn" onclick="restartQuiz()">↻ Try this set again</button>
+        <button class="btn ghost" onclick="go('home')">Choose another section</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules" class="screen">
+    <div class="pbar">
+      <span class="back" onclick="go('home')">← back</span>
+      <div class="ptitle"><small>Golden Rules</small><span>House style &amp; formulas</span></div>
+    </div>
+    <div class="ruleWrap" id="ruleWrap"></div>
+  </section>
+</div>
+<div class="pop" id="pop"></div>
+
+<script>
+/* ============ STATE + STORAGE ============ */
+var mem={};
+function load(){try{var r=localStorage.getItem('deltaM1');return r?JSON.parse(r):null;}catch(e){return mem.save||null;}}
+function save(o){try{localStorage.setItem('deltaM1',JSON.stringify(o));}catch(e){mem.save=o;}}
+var stats=load()||{xp:0,perSection:{},mastered:{},answered:0,correct:0};
+function persist(){save(stats);refreshXP();}
+
+var S={mode:null,sec:null,deck:[],i:0,flipped:false,quiz:[],qi:0,score:0,streak:0,best:0,xpRound:0,locked:false};
+
+/* ============ NAV ============ */
+function go(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function refreshXP(){
+  document.getElementById('xpVal').textContent=stats.xp;
+  var cap=200, shown=Math.min(200,Math.round(stats.xp/8)); // 1600 xp == 200/200
+  document.getElementById('goalNow').textContent=shown;
+  document.getElementById('goalFill').style.width=(shown/cap*100)+'%';
+  var m=document.getElementById('goalMsg');
+  if(shown>=200) m.textContent="Full marks on the meter. You've drilled this booklet into instinct. Now go and do it for real.";
+  else if(shown>=150) m.textContent="Distinction territory. The wording is becoming automatic.";
+  else if(shown>=90) m.textContent="Solid Pass and climbing. Keep recycling the banks you miss.";
+  else if(shown>0) m.textContent="Momentum building. Every correct answer and mastered card lifts the meter.";
+}
+function awardXP(n){stats.xp+=n; S.xpRound+=n; persist();}
+function pop(t){var p=document.getElementById('pop'); p.textContent=t; p.classList.add('show'); clearTimeout(pop._t); pop._t=setTimeout(function(){p.classList.remove('show');},1300);}
+
+/* ============ HOME BUILD ============ */
+function buildHome(){
+  var grid=document.getElementById('secGrid'); grid.innerHTML='';
+  var all={id:'all',code:'Full booklet',title:'Everything · all five tasks',color:'var(--p1)',badge:'ALL',all:true};
+  var list=[all].concat(DATA.sections);
+  var totF=0,totQ=0; DATA.sections.forEach(function(s){totF+=s.flashcards.length; totQ+=s.quiz.length;});
+  document.getElementById('cntFlash').textContent=totF+' cards';
+  document.getElementById('cntQuiz').textContent=totQ+' questions';
+  list.forEach(function(s){
+    var fc=s.all?totF:s.flashcards.length, qc=s.all?totQ:s.quiz.length;
+    var el=document.createElement('div');
+    el.className='sec'+(s.all?' all':'');
+    el.onclick=function(){chooseSection(s.id);};
+    el.innerHTML='<div class="edge" style="background:'+(s.color||'var(--line)')+'"></div>'+
+      '<div class="badge" style="'+(s.all?'':'background:'+s.color)+'">'+(s.badge||s.code)+'</div>'+
+      '<div class="meta"><div class="code">'+s.code+'</div><h4>'+s.title+'</h4>'+
+      '<div class="count">'+fc+' flashcards · '+qc+' challenges</div></div>';
+    grid.appendChild(el);
+  });
+}
+function openMode(m){
+  S.mode=m;
+  if(m==='rules'){buildRules(); go('rules'); return;}
+  document.getElementById('pickHd').textContent = m==='flash' ? 'Flashcards · pick a section' : 'Challenge · pick a section';
+  go('home');
+  document.querySelector('.shead').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function chooseSection(id){
+  S.sec=id;
+  if(!S.mode) S.mode='flash';
+  if(S.mode==='flash') startFlash(id);
+  else startQuiz(id);
+}
+function gather(id,key){
+  if(id==='all'){var a=[]; DATA.sections.forEach(function(s){a=a.concat(s[key].map(function(x){return Object.assign({_sec:s.code,_color:s.color},x);}));}); return a;}
+  var sec=DATA.sections.find(function(s){return s.id===id;});
+  return sec[key].map(function(x){return Object.assign({_sec:sec.code,_color:sec.color},x);});
+}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function secName(id){if(id==='all')return 'Full booklet'; var s=DATA.sections.find(function(x){return x.id===id;}); return s.code;}
+
+/* ============ FLASHCARDS ============ */
+function startFlash(id){
+  S.deck=shuffle(gather(id,'flashcards')); S.i=0; S.flipped=false;
+  document.getElementById('fcTitle').textContent=secName(id);
+  go('flash'); renderCard();
+}
+function renderCard(){
+  var c=S.deck[S.i]; if(!c){return;}
+  document.getElementById('fcard').classList.remove('flip'); S.flipped=false;
+  document.getElementById('fcLab').textContent=c._sec;
+  document.getElementById('fcLab').style.color=c._color;
+  document.getElementById('fcQ').innerHTML=c.front;
+  document.getElementById('fcTg').textContent=c.tag||'';
+  document.getElementById('fcA').innerHTML=c.back;
+  document.getElementById('fcProg').style.background=c._color;
+  document.getElementById('fcProg').style.width=((S.i)/S.deck.length*100)+'%';
+}
+function flipCard(){S.flipped=!S.flipped; document.getElementById('fcard').classList.toggle('flip',S.flipped);}
+function markCard(got){
+  var c=S.deck[S.i];
+  if(got){ if(!stats.mastered[c.front]){stats.mastered[c.front]=1; awardXP(4);} pop('✓ +4 XP'); }
+  else { S.deck.push(c); }
+  S.i++;
+  if(S.i>=S.deck.length){ flashDone(); return; }
+  renderCard();
+}
+function flashDone(){
+  document.getElementById('fcProg').style.width='100%';
+  document.getElementById('fcQ').innerHTML='Deck complete 🎉';
+  document.getElementById('fcTg').textContent='Every card reviewed. Run it again or switch tasks.';
+  document.getElementById('fcA').innerHTML='Nice work.';
+  setTimeout(function(){go('home');},1100);
+}
+
+/* ============ QUIZ ============ */
+function startQuiz(id){
+  S.quiz=shuffle(gather(id,'quiz')); S.qi=0; S.score=0; S.streak=0; S.best=0; S.xpRound=0; S.locked=false;
+  document.getElementById('qzTitle').textContent=secName(id);
+  go('quiz'); renderQ();
+}
+function renderQ(){
+  S.locked=false;
+  var q=S.quiz[S.qi];
+  document.getElementById('qScoreV').textContent=S.score;
+  document.getElementById('qStreakV').textContent=S.streak;
+  document.getElementById('qNumV').textContent=(S.qi+1)+'/'+S.quiz.length;
+  document.getElementById('qzProg').style.background=q._color;
+  document.getElementById('qzProg').style.width=(S.qi/S.quiz.length*100)+'%';
+  var keys=['A','B','C','D','E'];
+  var html='<div class="qtag" style="color:'+q._color+'">'+q._sec+(q.skill?' · '+q.skill:'')+'</div>';
+  if(q.scen) html+='<div class="scen">'+q.scen+'</div>';
+  html+='<div class="qtext">'+q.q+'</div><div class="opts">';
+  q.options.forEach(function(o,k){
+    html+='<button class="opt" data-k="'+k+'" onclick="answer('+k+')"><span class="key">'+keys[k]+'</span>'+o+'</button>';
+  });
+  html+='</div><div class="expl" id="expl"><div class="h" id="explH"></div><p id="explP"></p></div>';
+  document.getElementById('qCard').innerHTML=html;
+  var nb=document.getElementById('qNextBtn');
+  nb.disabled=true; nb.textContent='Choose an answer'; nb.classList.add('ghost');
+}
+function answer(k){
+  if(S.locked) return; S.locked=true;
+  var q=S.quiz[S.qi]; var correct=q.answer;
+  var opts=document.querySelectorAll('#qCard .opt');
+  opts.forEach(function(o){o.classList.add('locked');});
+  opts[correct].classList.add('correct');
+  stats.answered++;
+  if(k===correct){
+    S.score++; S.streak++; if(S.streak>S.best)S.best=S.streak; stats.correct++;
+    var gain=10+(S.streak>=3?5:0); awardXP(gain);
+    pop(S.streak>=3?('🔥 Streak x'+S.streak+'  +'+gain+' XP'):('✓ +'+gain+' XP'));
+  } else {
+    opts[k].classList.add('wrong'); S.streak=0;
+    var sec=stats.perSection[q._sec]||{}; sec.missed=(sec.missed||0)+1; stats.perSection[q._sec]=sec;
+  }
+  persist();
+  var e=document.getElementById('expl');
+  document.getElementById('explH').innerHTML=(k===correct?'✓ Correct':'✗ Not quite')+' · why';
+  document.getElementById('explH').style.color=(k===correct?'var(--good)':'var(--bad)');
+  document.getElementById('explP').innerHTML=q.explain;
+  e.classList.add('show');
+  document.getElementById('qScoreV').textContent=S.score;
+  document.getElementById('qStreakV').textContent=S.streak;
+  var nb=document.getElementById('qNextBtn'); nb.disabled=false; nb.classList.remove('ghost');
+  nb.textContent=(S.qi+1>=S.quiz.length)?'See results →':'Next question →';
+}
+function nextQ(){
+  S.qi++;
+  if(S.qi>=S.quiz.length){ quizDone(); return; }
+  renderQ();
+}
+function quizDone(){
+  var pct=Math.round(S.score/S.quiz.length*100);
+  document.getElementById('qzProg').style.width='100%';
+  document.getElementById('sumPct').textContent=pct+'%';
+  document.getElementById('sumCorrect').textContent=S.score;
+  document.getElementById('sumTotal').textContent=S.quiz.length;
+  document.getElementById('sumBest').textContent=S.best;
+  document.getElementById('sumXp').textContent=S.xpRound;
+  var t,sub;
+  if(pct===100){t="Flawless. 200/200 energy.";sub="Every answer Cambridge perfect. This is exactly the instinct you want in the exam.";}
+  else if(pct>=80){t="Distinction level.";sub="Strong control of the wording. Review the few you missed and lock them in.";}
+  else if(pct>=60){t="Comfortable Pass.";sub="The framework is there. Recycle this set until the slips disappear.";}
+  else{t="Good honest start.";sub="This is what practice is for. Run the flashcards for this task, then come back.";}
+  document.getElementById('sumTitle').textContent=t;
+  document.getElementById('sumSub').textContent=sub;
+  go('summary');
+}
+function restartQuiz(){startQuiz(S.sec);}
+
+/* ============ RULES ============ */
+function buildRules(){
+  var w=document.getElementById('ruleWrap'); w.innerHTML='';
+  DATA.sections.forEach(function(s,idx){
+    var b=document.createElement('div'); b.className='rblock'+(idx===0?' open':'');
+    var inner='';
+    inner+='<div class="formula">'+s.formula+'</div>';
+    if(s.golden&&s.golden.length){ inner+='<ul class="golden"><div class="lh">Golden rules</div>'; s.golden.forEach(function(g){inner+='<li>'+g+'</li>';}); inner+='</ul>'; }
+    if(s.warn&&s.warn.length){ inner+='<ul class="warn"><div class="lh">Cambridge penalises</div>'; s.warn.forEach(function(g){inner+='<li>'+g+'</li>';}); inner+='</ul>'; }
+    b.innerHTML='<div class="rh" onclick="this.parentNode.classList.toggle(\'open\')">'+
+      '<div class="bd" style="background:'+s.color+'">'+s.badge+'</div>'+
+      '<div class="tx"><span>'+s.code+'</span><h4>'+s.title+'</h4></div>'+
+      '<div class="arr">›</div></div>'+
+      '<div class="rbody"><div class="inner">'+inner+'</div></div>';
+    w.appendChild(b);
+  });
+}
+
+/* ============ RESET ============ */
+function resetAll(){
+  if(!confirm('Reset all XP, mastered cards and stats? This cannot be undone.'))return;
+  stats={xp:0,perSection:{},mastered:{},answered:0,correct:0}; persist(); pop('Progress reset');
+}
+
+/* ============ DATA ============ */
+var DATA={ sections:[
+/* ===== SECTION 1: PAPER 1 TASK 3 ===== */
+{
+id:'p1t3', code:'Paper 1 · Task 3', title:'Key Language Features (Functions)', color:'var(--t3)', badge:'T3',
+formula:`FEATURE = noun phrase + (for [function]) &nbsp;•&nbsp; EXAMPLE = a full sentence`,
+golden:[
+`Pick 3 <b>different</b> areas: grammatical, functional, lexical, sub-skills, discourse.`,
+`Label functions as <b>"Language to / Language for…"</b> or an "-ing" noun phrase.`,
+`Among grammatical features, give one verb form + one non-verb form.`,
+`Lexis means chunks, collocations and fixed phrases, never lists of single words.`,
+`Phonology features always use /IPA/ in slashes, never plain letters.`,
+`Every example is a complete sentence tied to the specific task.`],
+warn:[
+`<span class="lh"></span>"asking and answering questions" — too vague.`,
+`"adjacency pairs" — too vague, no reference to function.`,
+`"turn-taking" alone — too general; say how turns are taken.`,
+`"present simple" on its own — below B1, below most candidates.`,
+`"discourse markers" — too general; name the function (e.g. time linkers).`,
+`Paralinguistic features (nodding, eye contact) — these are not language.`,
+`Fragment examples ("nervous") — write "The witness looked nervous."`],
+flashcards:[
+{front:`How is a Task 3 <b>feature</b> written, and how is the <b>example</b> written?`,tag:'the core rule',back:`The <b>feature</b> is always a <b>noun phrase</b> with its function in brackets. The <b>example</b> is always a <b>full sentence</b> relevant to the task.<div class="ex">Feature: First conditional (for offers / bargaining) — Example: If you give me a discount, I'll take two.</div>`},
+{front:`The 5 areas you can pick Task 3 features from?`,tag:'mandatory variety',back:`<ul><li>① Grammatical forms (one verb + one non-verb)</li><li>② Functions (requesting, suggesting, negotiating…)</li><li>③ Lexical areas (topic lexis, chunks, collocations)</li><li>④ Sub-skills (skimming, scanning, listening for detail)</li><li>⑤ Discourse features (cohesion, signposting, register)</li></ul>Choose 3 that are genuinely different.`},
+{front:`Grammatical features for <b>storytelling</b>?`,tag:'grammar bank',back:`<ul><li>Narrative tenses: past simple + past continuous (for storytelling)</li><li>Past simple + past perfect (for flashback)</li><li>Past continuous (for background / interrupted action)</li><li>Used to / would (for past habits and states)</li></ul><div class="ex">While I was waiting, the train arrived.</div>`},
+{front:`Grammatical features for <b>bargaining / a sale</b>?`,tag:'grammar bank',back:`<ul><li>First conditional (for offers, possible outcomes)</li><li>Comparatives (for comparing prices and options)</li><li>Superlatives (for outstanding qualities)</li><li>Quantifiers: much, many, a few (for prices)</li></ul><div class="ex">If you take both of them, I'll do them for fifty euros.</div>`},
+{front:`Grammatical features for <b>speculation / deduction</b>?`,tag:'grammar bank',back:`<ul><li>Modals of speculation: must, can't, might, could (deduction about past/present)</li><li>Second conditional (hypothetical present/future)</li><li>Third conditional (past hypothetical / regret)</li></ul><div class="ex">He can't have heard the announcement — he was outside.</div>`},
+{front:`Phrases for <b>polite requests</b>?`,tag:'function: requesting',back:`<ul><li>Could you possibly + verb…?</li><li>Would you mind + V-ing…?</li><li>I was wondering if you could…</li><li>I'd appreciate it if you could…</li><li>Would it be possible to…?</li></ul><div class="ex">Could you possibly send me the report by Friday?</div>`},
+{front:`Phrases for <b>making suggestions</b>?`,tag:'function: suggesting',back:`<ul><li>How about + V-ing…?</li><li>Why don't we…?</li><li>Shall we…?</li><li>We could / might…</li><li>It might be a good idea to…</li></ul><div class="ex">How about meeting at the café before the show?</div>`},
+{front:`Phrases for <b>giving advice</b>?`,tag:'function: advice',back:`<ul><li>If I were you, I'd…</li><li>You should / ought to…</li><li>I'd recommend + V-ing…</li><li>You'd better…</li><li>It would be wise to…</li></ul><div class="ex">If I were you, I'd apply for the position straight away.</div>`},
+{front:`Phrases for <b>bargaining / negotiating a price</b>?`,tag:'function: bargaining',back:`<ul><li>Would you take… for it?</li><li>I can't go any lower than…</li><li>If you give me… I'll…</li><li>How about we meet halfway at…?</li><li>That's my best offer.</li></ul><div class="ex">If you take both of them, I'll do them for fifty euros.</div>`},
+{front:`Phrases for <b>asking and giving prices</b>?`,tag:'function: prices',back:`<ul><li>How much do you want for it?</li><li>What's the asking price?</li><li>It's yours for…</li><li>I can let you have it for…</li><li>It's a bargain at that price.</li></ul><div class="ex">How much are you asking for the table?</div>`},
+{front:`Phrases for <b>expressing opinion</b>?`,tag:'function: opinion',back:`<ul><li>In my opinion / view…</li><li>From my point of view…</li><li>It seems to me that…</li><li>As far as I'm concerned…</li><li>To my mind…</li></ul><div class="ex">To my mind, the second proposal is more realistic.</div>`},
+{front:`Phrases for <b>agreeing and disagreeing</b> politely?`,tag:'function: agree/disagree',back:`<ul><li>Agree: I couldn't agree more. / Absolutely. / You're absolutely right.</li><li>Disagree: I'm afraid I can't agree. / I see your point, but… / I beg to differ. / With respect, I think…</li></ul><div class="ex">I see your point, but I think we need more time to decide.</div>`},
+{front:`Phrases for <b>turn-taking and interrupting</b>?`,tag:'function: turn-taking',back:`<ul><li>Hold the floor: If I could just finish… / Hang on a second…</li><li>Invite: What do you think, Sara? / Any thoughts?</li><li>Interrupt: Sorry to interrupt, but… / Could I just come in here?</li><li>Close: …and that's about it.</li></ul><div class="ex">Sorry to interrupt, but I think we're missing the main point.</div>`},
+{front:`<b>Back-channelling, fillers and hesitation</b> devices?`,tag:'function: discourse',back:`<ul><li>Back-channels: Mm-hm / Right / I see / Oh really?</li><li>Fillers: Well… / You know… / I mean… / Sort of…</li><li>Hesitation: Er… / Um… / Erm…</li><li>Time creators: Let me think… / That's a good question…</li></ul><div class="ex">Well, you know, that's a tricky one — let me think.</div>`},
+{front:`Phrases for <b>asking for clarification</b>?`,tag:'function: clarifying',back:`<ul><li>What do you mean by…?</li><li>Sorry, I don't quite follow.</li><li>Could you elaborate on that?</li><li>Are you saying that…?</li><li>If I understand you correctly…</li></ul><div class="ex">Sorry, could you clarify what you mean by "sustainable" here?</div>`},
+{front:`Phrases for <b>complaining</b> (and reassuring)?`,tag:'function: complaining',back:`<ul><li>I'm afraid I have to complain about…</li><li>I'm not at all satisfied with…</li><li>I'd like to draw your attention to…</li><li>Reassure: Rest assured that… / We'll look into it right away.</li></ul><div class="ex">I'm afraid I have to complain about the noise from the room above.</div>`},
+{front:`Phrases for <b>narrating / sequencing</b> past events?`,tag:'function: narrating',back:`<ul><li>It all started when…</li><li>First… Then… After that… Eventually…</li><li>No sooner had I… than…</li><li>Out of the blue…</li><li>In the end…</li></ul><div class="ex">No sooner had we sat down than the music started.</div>`},
+{front:`Phrases for <b>describing</b> people, places or objects?`,tag:'function: describing',back:`<ul><li>It's shaped like…</li><li>It's the kind of thing you use for…</li><li>It looks / seems / appears to be…</li><li>It reminds me of…</li></ul><div class="ex">It's a small, round, wooden object you use for stirring tea.</div>`},
+{front:`How do you <b>label a lexical feature</b>, and what counts?`,tag:'lexical features',back:`Label topic-related lexis, fixed phrases, collocations and chunks — never single-word lists. Always give a complete utterance as the example.<ul><li>Lexis of buying/selling: asking price, knock down, throw in, bargain, haggle</li><li>Collocations with make/do/take/have</li><li>Phrasal verbs: get on with, get over, get round to</li><li>Idioms: a piece of cake, hit the nail on the head</li></ul>`},
+{front:`Phonological features to name (with examples)?`,tag:'phonology',back:`<ul><li>Word stress on key lexis: comFORtable, deCISion</li><li>Sentence stress on content words</li><li>Weak forms / schwa /ə/: of /əv/, to /tə/, for /fə/</li><li>Linking / catenation: writers of /raɪtəzəv/</li><li>Intrusive /w/: you are → /jʊwə/</li><li>Assimilation, elision, contractions</li></ul>Always write phonology in /slashes/.`},
+{front:`Receptive sub-skills you can name?`,tag:'sub-skills',back:`<ul><li>Reading/listening for gist (main idea)</li><li>For specific information (scanning)</li><li>For detail (precise meaning)</li><li>Inferring meaning from context</li><li>Deducing speaker attitude</li><li>Predicting content from context</li><li>Recognising connected speech features</li></ul>`},
+{front:`Productive sub-skills you can name?`,tag:'sub-skills',back:`<ul><li>Turn-taking and managing interaction</li><li>Signposting in monologue</li><li>Producing extended monologue (storytelling, presenting)</li><li>Paragraphing and discourse organisation</li><li>Drafting and self-editing</li><li>Register appropriacy (formal/informal/neutral)</li></ul>`},
+{front:`Five phrases Cambridge marks as <b>"too vague"</b>?`,tag:'avoid these',back:`<ul><li>"asking and answering questions"</li><li>"adjacency pairs"</li><li>"opening and closing conversations"</li><li>"turn-taking" (alone)</li><li>"discourse markers" (without the function)</li></ul>And never: paralinguistic features, or "present simple" on its own.`}
+],
+quiz:[
+{q:`Which is correctly written as a Task 3 <b>feature</b>?`,scen:`Activity: learners negotiate buying a second-hand item at a market.`,options:[`Language to bargain (use of <i>will</i> to make offers)`,`The learner uses the first conditional to bargain.`,`Bargaining is when you negotiate a price.`,`They should learn how to buy things.`],answer:0,explain:`A feature is a <b>noun phrase</b> with its function in brackets. Option B is a full sentence (that is the example, not the feature). C is a definition, D is too vague.`},
+{q:`Which of these is the correctly written <b>example</b> for that feature?`,scen:`Feature chosen: First conditional (for offers and bargaining).`,options:[`If you take both, I'll do them for fifty euros.`,`First conditional for offers`,`offers and bargaining`,`will / if`],answer:0,explain:`Examples are always <b>full sentences</b> tied to the task, never fragments or repeated labels.`},
+{q:`Cambridge rejects which label as <b>too vague</b>?`,options:[`Asking and answering questions`,`Polite requests using indirect questions`,`Language to bargain`,`Time linkers for narrative`],answer:0,explain:`"Asking and answering questions" is explicitly listed as too vague. The others name a specific function or structure.`},
+{q:`Which is <b>not</b> a language feature and should never be offered?`,options:[`Paralinguistic features such as nodding and eye contact`,`Weak forms and schwa`,`Topic-related collocations`,`Turn-taking exponents`],answer:0,explain:`Nodding and eye contact are paralinguistic, not language. Cambridge will not credit them.`},
+{q:`For the grammatical area, Cambridge wants you to include…`,options:[`one verb form and one non-verb form`,`three verb tenses`,`only modal verbs`,`two examples of the present simple`],answer:0,explain:`The variety rule asks for one verb form plus one non-verb form within grammar.`},
+{q:`Which phrase belongs to <b>bargaining / negotiating a price</b>?`,options:[`How about we meet halfway at forty?`,`I'm terribly sorry for the delay.`,`Could you elaborate on that?`,`No sooner had we sat down than…`],answer:0,explain:`Meeting halfway is a negotiating move. The others are apologising, clarifying and narrating.`},
+{q:`How should phonology features always be written?`,options:[`in /phonemic transcription/ between slashes`,`in capital letters`,`as plain English spelling`,`with stress numbers only`],answer:0,explain:`Cambridge will not credit phonology without IPA in slashes, even a single symbol.`},
+{q:`Which is a correctly labelled <b>functional</b> feature?`,scen:`Learners practise reaching agreement in a meeting.`,options:[`Language to agree and disagree politely`,`Agreeing`,`They talk about their opinions`,`adjacency pairs`],answer:0,explain:`Use "Language to…" plus the function. Single words and "adjacency pairs" are too vague.`},
+{q:`"present simple" offered on its own is rejected because…`,options:[`it is below B1 and below most candidates' level`,`it is not a real tense`,`it cannot be exemplified`,`it is only spoken`],answer:0,explain:`Cambridge notes the present simple alone is below the level of most candidates.`},
+{q:`Which set is for <b>asking for clarification</b>?`,options:[`Are you saying that…? / Could you elaborate on that?`,`If I were you, I'd… / You'd better…`,`Rest assured that… / We'll look into it.`,`Shall we…? / Why don't we…?`],answer:0,explain:`Those check meaning. The others are advice, reassuring and suggesting.`},
+{q:`Which grammatical feature best suits a <b>storytelling</b> task?`,options:[`Narrative tenses: past simple + past continuous`,`First conditional`,`Indirect questions`,`Superlatives`],answer:0,explain:`Narrative tenses carry storytelling. Conditionals and superlatives fit bargaining, not narration.`},
+{q:`What does Cambridge want for <b>lexical</b> features?`,options:[`chunks, collocations and fixed phrases, shown in an utterance`,`a long list of single words`,`only phrasal verbs`,`grammar rules about word order`],answer:0,explain:`Lexis means chunks and collocations in context, never single-word lists.`}
+]
+},
+/* ===== SECTION 2: PAPER 1 TASK 4 ===== */
+{
+id:'p1t4', code:'Paper 1 · Task 4', title:'Strengths & Weaknesses of a Learner Text', color:'var(--t4)', badge:'T4',
+formula:`Criterion (from rubric) → Point (noun phrase) → Example (quoted, with line ref)`,
+golden:[
+`Strength formula: <b>[quality adj] + use of + [feature]</b> (Accurate / Good / Effective / Wide range of).`,
+`Weakness formula: <b>[problem noun] of [feature]</b> (Misuse / Overuse / Omission / Confusion of).`,
+`Every point is a <b>noun phrase</b>, never "the learner is good at…".`,
+`The criterion must be the <b>exact</b> rubric wording, no inventions.`,
+`Every example is quoted from the learner text with a line reference.`,
+`Layout: Strength/Weakness │ Criterion │ Point │ Example.`],
+warn:[
+`<span class="lh"></span>"The learner was good at using the present simple" — name the feature, e.g. "Good use of present perfect and past simple together".`,
+`"The learner's vocabulary was a strength" — say "Use of collocations / topic-related lexis".`,
+`Naming only the criterion — you must specify the precise feature.`,
+`Sentences instead of noun phrases — write "Accurate use of past simple".`,
+`Examples not taken from the learner text.`,
+`Generic praise like "good vocabulary".`],
+flashcards:[
+{front:`The 3-part structure of every Task 4 point?`,tag:'the core rule',back:`<b>Criterion → Point → Example.</b><ul><li>Criterion: exact rubric heading</li><li>Point: a noun phrase</li><li>Example: quoted from the text with a line reference</li></ul><div class="ex">Complexity of grammar │ Good use of complex clauses │ "She's quite proud of what she did when she was young"</div>`},
+{front:`The <b>strength</b> formula?`,tag:'formula',back:`<b>[Quality adjective] + use of + [linguistic feature]</b><ul><li>Quality adjectives: Accurate / Good / Some accurate / Effective / Sophisticated / Wide range of</li></ul><div class="ex">Accurate use of relative clauses.</div>`},
+{front:`The <b>weakness</b> formula?`,tag:'formula',back:`<b>[Problem noun] + of + [feature]</b> &nbsp;or&nbsp; <b>[Wrong/Incorrect/Inaccurate/Overuse] + [feature]</b><ul><li>Problem nouns: Misuse / Overuse / Omission / Inaccurate / Incorrect / Wrong / Confusion of</li></ul><div class="ex">Misuse of articles (omission of the definite article).</div>`},
+{front:`The fixed <b>criterion headings</b> from the rubric?`,tag:'exact wording',back:`<ul><li>Task achievement</li><li>Organisation</li><li>Cohesion</li><li>Style / Register</li><li>Accuracy of grammar</li><li>Complexity of grammar</li><li>Accuracy of lexis</li><li>Complexity / Range of lexis</li><li>Punctuation</li><li>Phonological features (spoken only)</li></ul>`},
+{front:`Strength phrases for <b>Organisation</b>?`,tag:'strength bank',back:`<ul><li>Logical / clear organisation</li><li>Use of title and sub-headings</li><li>Clear statement of aims at the start</li><li>Clear layout with separate paragraphs</li><li>Information presented in a logical order</li><li>Effective opening / closing paragraphs</li></ul>`},
+{front:`Strength phrases for <b>Cohesion</b>?`,tag:'strength bank',back:`<ul><li>Accurate use of linkers and the grammatical pattern that follows</li><li>Wide range of cohesive devices used effectively</li><li>Effective use of pronoun reference</li><li>Good use of substitution to avoid repetition</li><li>Appropriate use of sequencing devices</li></ul>`},
+{front:`Strength phrases for <b>Accuracy of grammar</b>?`,tag:'strength bank',back:`<ul><li>Accurate use of complex clauses</li><li>Accurate use of passives</li><li>Good control of present perfect and past simple together</li><li>Accurate use of relative clauses</li><li>Accurate use of comparatives and superlatives</li><li>Accurate use of articles / prepositions</li></ul>`},
+{front:`Strength phrases for <b>Complexity of grammar</b>?`,tag:'strength bank',back:`<ul><li>Good use of complex clauses</li><li>Some use of subordination</li><li>Relative clauses (defining and non-defining)</li><li>Some use of passive voice</li><li>Modal verbs to express degrees of certainty</li><li>Cleft sentences for emphasis; participle clauses</li></ul>`},
+{front:`Strength phrases for <b>Range / Complexity of lexis</b>?`,tag:'strength bank',back:`<ul><li>Some accurate and sophisticated phrases / collocations are used</li><li>Wide range of topic-related lexis</li><li>Effective use of idiomatic expressions</li><li>Use of lexical chunks / set phrases</li><li>Use of evaluative adjectives; effective phrasal verbs</li></ul>`},
+{front:`Weakness phrases for <b>Cohesion</b>?`,tag:'weakness bank',back:`<ul><li>Overuse of "and" to link clauses</li><li>Overuse of "but" / "so" / "because"</li><li>Lack of variety in linkers</li><li>Misuse of connectors (e.g. "although… but…")</li><li>Unclear pronoun reference (no clear antecedent)</li><li>Excessive repetition rather than substitution</li></ul>`},
+{front:`Classic <b>Accuracy of grammar</b> weaknesses?`,tag:'weakness bank',back:`<ul><li>Incorrect word order</li><li>Misuse of articles</li><li>Misuse / wrong dependent prepositions</li><li>Confusion of present perfect and past simple</li><li>Wrong form of verb after a modal</li><li>Subject-verb agreement errors</li><li>Confusion of conditional forms</li></ul>`},
+{front:`Weakness phrases for <b>Accuracy of lexis</b>?`,tag:'weakness bank',back:`<ul><li>Misuse of collocations / fixed expressions</li><li>Misuse of dependent prepositions ("depend of")</li><li>Confusion of similar words (lend/borrow, do/make, say/tell)</li><li>L1 interference / direct translation; false friends</li><li>Overgeneralisation ("goed", "childs")</li><li>Wrong word class ("He spoke fluent")</li></ul>`},
+{front:`Weakness phrases for <b>Complexity of grammar</b>?`,tag:'weakness bank',back:`<ul><li>Lack of complex sentences (short, simple only)</li><li>Overuse of coordination (no subordination)</li><li>Limited range of verb forms</li><li>No use of passive where appropriate</li><li>Lack of variety in sentence structure</li></ul>`},
+{front:`Weakness phrases for <b>Punctuation</b>?`,tag:'weakness bank',back:`<ul><li>Capitalisation of ordinary nouns and pronouns</li><li>Inaccurate use / omission of commas</li><li>Run-on sentences / comma splice</li><li>Missing capital letters at the start of sentences</li><li>Wrong use of apostrophes</li></ul>`},
+{front:`Phonology strengths and weaknesses (spoken texts)?`,tag:'phonology',back:`<b>Strengths:</b> accurate word stress; appropriate sentence stress; intonation to signal questions; weak forms / schwa; contractions in connected speech.<br><br><b>Weaknesses:</b> wrong word stress (photoGRAPHer); schwa not used; phoneme confusion (ship/sheep); flat intonation; failure to weaken function words; L1 sounds for L2.`},
+{front:`The 12 <b>almost-always-present</b> weaknesses (part 1)?`,tag:'memorise',back:`<ul><li>1. Incorrect word order (esp. questions)</li><li>2. Misuse of articles (a/an/the/zero)</li><li>3. Misuse of dependent prepositions</li><li>4. Confusion of present perfect and past simple</li><li>5. Subject-verb agreement (3rd person -s)</li><li>6. Misuse of collocations (do/make)</li></ul>`},
+{front:`The 12 <b>almost-always-present</b> weaknesses (part 2)?`,tag:'memorise',back:`<ul><li>7. Inaccurate spelling of high-frequency lexis</li><li>8. Overuse of basic linkers (and, but, so)</li><li>9. Capitalisation of ordinary nouns / pronouns</li><li>10. Use / omission of commas</li><li>11. Limited vocabulary (good / nice / big)</li><li>12. Wrong word class (adjective for adverb)</li></ul>`}
+],
+quiz:[
+{q:`Which is a correctly written <b>weakness</b>?`,options:[`Misuse of articles (omission of the definite article)`,`The learner is bad at articles.`,`Articles`,`He does not know grammar very well.`],answer:0,explain:`Weakness = problem noun + of + feature, written as a noun phrase. The others are a sentence, a bare criterion and vague praise.`},
+{q:`Which is a correctly written <b>strength</b>?`,options:[`Good use of present perfect and past simple together`,`The learner was good at using the present simple.`,`Good vocabulary`,`Grammar`],answer:0,explain:`Strength = quality adjective + use of + feature. Cambridge specifically rejects "good vocabulary" and "good at using…".`},
+{q:`Which is the <b>exact</b> Cambridge criterion heading?`,options:[`Complexity of grammar`,`Grammar difficulty`,`Hard grammar`,`Grammar range and accuracy`],answer:0,explain:`The criterion wording is fixed. "Complexity of grammar" is on the list; the rest are inventions.`},
+{q:`Which is one of the 12 almost-always-present weaknesses?`,options:[`Confusion of present perfect and past simple`,`Beautiful handwriting`,`Use of cleft sentences`,`Strong opening paragraph`],answer:0,explain:`Present perfect vs past simple confusion is item 4 on the high-frequency list. The others are not weaknesses.`},
+{q:`What must accompany every point?`,options:[`an example quoted from the learner text with a line reference`,`a grammar rule from a coursebook`,`an example you invent yourself`,`the page number of the rubric`],answer:0,explain:`Examples must come from the learner's own text, with the line reference.`},
+{q:`"The learner's vocabulary was a strength" is rejected. Better is…`,options:[`Use of collocations / topic-related lexis`,`Vocabulary was nice`,`Good words`,`Lexis is strong`],answer:0,explain:`Name the precise feature (collocations, topic lexis), not a vague comment on vocabulary.`},
+{q:`Under which criterion does "Overuse of and to link clauses" belong?`,options:[`Cohesion`,`Punctuation`,`Task achievement`,`Phonological features`],answer:0,explain:`Linking devices and their overuse sit under Cohesion.`},
+{q:`"Capitalisation of ordinary nouns" is a weakness of…`,options:[`Punctuation`,`Cohesion`,`Style / Register`,`Complexity of grammar`],answer:0,explain:`Capital letters and commas are Punctuation issues.`},
+{q:`Which weakness phrasing follows the formula correctly?`,options:[`Overuse of high-frequency items (good, nice, big)`,`The learner repeats easy words a lot.`,`Words are too simple sometimes.`,`Vocabulary weak.`],answer:0,explain:`"Overuse of…" is the problem-noun + feature pattern as a noun phrase.`},
+{q:`Why must the criterion use exact rubric wording?`,options:[`Cambridge uses a fixed set and penalises invented headings`,`it looks neater`,`to save time`,`it is optional anyway`],answer:0,explain:`The criterion in your answer must be one of the fixed headings, no variations.`},
+{q:`A spoken-text phonology <b>weakness</b> could be…`,options:[`Wrong word stress (photoGRAPHer for phoTOGrapher)`,`Accurate sentence stress`,`Use of weak forms`,`Clear intonation`],answer:0,explain:`The others are strengths. Wrong word stress is the weakness.`},
+{q:`Which is a Style / Register strength?`,options:[`Appropriate level of formality maintained throughout`,`Run-on sentences`,`Misuse of articles`,`One-sentence paragraphs`],answer:0,explain:`Consistent appropriate formality is the register strength; the rest are weaknesses under other criteria.`}
+]
+},
+/* ===== SECTION 3: PAPER 1 TASK 5 ===== */
+{
+id:'p1t5', code:'Paper 1 · Task 5', title:'Genre Features + Form & Use Analysis', color:'var(--t5)', badge:'T5',
+formula:`5a: Feature + (reason) + e.g. quote &nbsp;•&nbsp; 5b FORM = noun-phrase label &nbsp;•&nbsp; 5c USE = "Refers to / Used as / Shows…"`,
+golden:[
+`5a features go under fixed category headings, each with a quote from the text.`,
+`Give only <b>ONE</b> layout feature — Cambridge gives one mark for layout however many you list.`,
+`FORM = precise single noun-phrase labels (e.g. "Auxiliary", "Past participle").`,
+`USE explanations start with: Refers to / Used as / Shows / Avoids / Means…`,
+`Connected speech answers must include /IPA/, even one symbol.`,
+`Say "-ing form" if unsure whether it is a gerund or present participle.`],
+warn:[
+`<span class="lh"></span>More than one layout feature — still only one mark.`,
+`Mixing FORM and USE in the same label (a recurring exam slip).`,
+`Plain letters for phonology — no credit without slashes.`,
+`"third form of the verb" — say "Past participle".`,
+`"3rd person singular" when you only need "3rd person".`,
+`Generic pre-learnt genre features that don't fit the actual text.`],
+flashcards:[
+{front:`The fixed <b>category headings</b> for 5a features?`,tag:'5a categories',back:`<ul><li>Layout / Graphological (ONE only)</li><li>Content</li><li>Organisation</li><li>Style / Register</li><li>Grammatical features</li><li>Lexical features</li><li>Discourse features (spoken)</li><li>Phonological features (spoken)</li></ul>`},
+{front:`How many <b>layout</b> features should you give, and why?`,tag:'5a layout',back:`Only <b>ONE</b>. Cambridge awards a single mark for layout no matter how many you list.<div class="ex">e.g. Different font / italics for book titles; use of a photograph; bullet points; three-column newspaper layout.</div>`},
+{front:`Grammatical features of a <b>biography / life story</b>?`,tag:'genre grammar',back:`<ul><li>Narrative tenses (past simple, past perfect)</li><li>Passive: "in 1936 he was commissioned…"</li><li>Time linkers and adverbials of time</li><li>Long noun phrases describing the subject</li><li>Relative clauses to add information</li><li>Participle clauses; present perfect for the living</li></ul>`},
+{front:`Grammatical features of a <b>news article</b>?`,tag:'genre grammar',back:`<ul><li>Past simple for completed events</li><li>Present perfect for present relevance</li><li>Passive (present and past): "X has been arrested"</li><li>Reported speech (claim, deny, allege)</li><li>Quoted direct speech in inverted commas</li><li>Headline grammar: ellipsis of articles + auxiliaries</li></ul>`},
+{front:`Grammatical features of a <b>recipe / procedure</b>?`,tag:'genre grammar',back:`<ul><li>Imperatives ("Beat the eggs")</li><li>Present simple to describe steps</li><li>Sequencing connectors (first, then, next)</li><li>Time clauses (when, until, as soon as)</li><li>Quantifiers and measurements ("a pinch of")</li><li>Ellipsis of articles and subject</li></ul>`},
+{front:`Grammatical features of a <b>formal letter</b>?`,tag:'genre grammar',back:`<ul><li>Conditional structures for politeness</li><li>Modal verbs of politeness (would, could)</li><li>Indirect / embedded questions</li><li>Passive voice; no contractions</li><li>Fixed phrases ("I am writing to…")</li><li>Complex sentences with subordination</li></ul>`},
+{front:`Grammatical features of an <b>advertisement / promotion</b>?`,tag:'genre grammar',back:`<ul><li>Imperatives ("Discover", "Visit", "Enjoy")</li><li>Direct address with "you"</li><li>Superlatives ("the best") and comparatives</li><li>Short, elliptical sentences; rhetorical questions</li><li>Will / future for benefits ("you'll love it")</li><li>Conditional clauses ("if you book today")</li></ul>`},
+{front:`Grammatical features of a <b>narrative / short story</b>?`,tag:'genre grammar',back:`<ul><li>Narrative tenses (past simple + continuous + perfect)</li><li>Direct speech with reporting clauses</li><li>Time linkers and adverbials</li><li>Inversion after negative adverbials ("No sooner had…")</li><li>Long descriptive noun phrases</li><li>Pronouns for character reference</li></ul>`},
+{front:`Grammatical features of a <b>conversation transcript</b>?`,tag:'genre grammar',back:`<ul><li>Contractions throughout</li><li>Ellipsis of subject + auxiliary ("Coming with us?")</li><li>Question tags; vague language ("sort of")</li><li>Discourse markers (you know, I mean, well)</li><li>Simple linkers rather than complex ones</li><li>Parataxis — short separated chunks</li></ul>`},
+{front:`Grammatical features of an <b>academic essay</b>?`,tag:'genre grammar',back:`<ul><li>Passive voice for objectivity</li><li>Hedging (may, might, tend to, generally)</li><li>Nominalisation (complex noun phrases)</li><li>Cleft sentences for emphasis</li><li>Reporting verbs ("research suggests")</li><li>Avoidance of the first person</li></ul>`},
+{front:`<b>FORM</b> labels for verbs?`,tag:'5b form',back:`<ul><li>Past simple / continuous / perfect</li><li>Present simple / continuous / perfect</li><li>Auxiliary ("was", "have", "do")</li><li>Modal auxiliary</li><li>Passive (be + past participle)</li><li>Past participle; present participle / -ing form</li><li>Bare / full infinitive; gerund; catenative verb</li></ul>`},
+{front:`<b>FORM</b> labels for articles?`,tag:'5b form',back:`<ul><li>Definite article ("the")</li><li>Indefinite article ("a" / "an")</li><li>Zero article</li><li>Use of "an" before an initial vowel sound</li><li>Definite article because X is unique / shared knowledge</li><li>Post-modified by a relative clause</li></ul>`},
+{front:`<b>FORM</b> labels for pronouns and referencing?`,tag:'5b form',back:`<ul><li>Subject / object pronoun</li><li>Possessive adjective / possessive pronoun</li><li>Reflexive / relative pronoun</li><li>Introduces a defining / non-defining relative clause</li><li>Needs a comma (non-defining) / no comma (defining)</li><li>Adverbial of time / place / manner</li></ul>`},
+{front:`Verbs to <b>start a USE explanation</b> (5c)?`,tag:'5c use',back:`<ul><li>Refers to / Refers back to / Refers forward to</li><li>Used as / Used to / Used because</li><li>Shows / Indicates / Conveys / Signals</li><li>Avoids / Prevents / Eliminates</li><li>Means / Implies / Suggests</li><li>Establishes / Maintains / Develops</li></ul>`},
+{front:`USE phrases for the <b>passive</b> and <b>present perfect</b>?`,tag:'5c use',back:`<ul><li>Passive keeps the person/object as the focus/theme</li><li>The agent is obvious / not important / unknown</li><li>Present perfect: shows present relevance of X</li><li>Shows a significant achievement of a living person</li><li>There is no specific time reference</li></ul>`},
+{front:`<b>Connected speech</b> features with IPA?`,tag:'phonology',back:`<ul><li>Weak forms / schwa: of /əv/, the /ðə/, your /jə/</li><li>Intrusive /w/: you are → /jʊwə/</li><li>Linking /r/: "are among" → /ərəmʌŋ/</li><li>Catenation (C+V): "writers of" → /raɪtəzəv/</li><li>Assimilation: /t/ in "get" → glottal stop /ʔ/</li><li>Elision of /t/ in "isn't it"</li></ul>`},
+{front:`Distinctions Cambridge expects you to make?`,tag:'precision',back:`<ul><li>Subject vs object pronoun</li><li>Anaphoric vs cataphoric vs exophoric reference</li><li>Gerund vs infinitive</li><li>Assimilation vs elision</li><li>Weak form is NOT the same as schwa (schwa is one phoneme)</li><li>"Past participle", not "third form of the verb"</li></ul>`},
+{front:`Anaphoric, cataphoric, exophoric — what's the difference?`,tag:'referencing',back:`<ul><li><b>Anaphoric</b>: refers back to something already mentioned</li><li><b>Cataphoric</b>: refers forward to something coming up</li><li><b>Exophoric</b>: refers to something outside the text (the real world)</li></ul>`}
+],
+quiz:[
+{q:`In "She <u>was</u> born in 1940", the best FORM label for <i>was</i> is…`,options:[`Auxiliary (forming the passive)`,`a feeling`,`Adjective`,`it means she is old`],answer:0,explain:`"was born" is passive (be + past participle), so "was" is the auxiliary. Option D describes use, not form.`},
+{q:`How many <b>layout</b> features should you give in 5a?`,options:[`One`,`Three`,`As many as you can find`,`Two, one visual and one textual`],answer:0,explain:`Cambridge gives a single mark for layout regardless of how many you list, so give one.`},
+{q:`Which grammatical feature is most typical of a <b>recipe</b>?`,options:[`Imperatives ("Beat the eggs")`,`Hedging language`,`Inversion after negative adverbials`,`Reported speech with "allege"`],answer:0,explain:`Recipes run on imperatives. Hedging is academic, inversion is narrative, reporting verbs are news.`},
+{q:`A USE (5c) explanation should begin with a verb like…`,options:[`Refers to / Used as / Shows`,`Auxiliary`,`Past participle`,`Definite article`],answer:0,explain:`Those last three are FORM labels. USE starts with Refers to, Used as, Shows, and so on.`},
+{q:`"writers of" → /raɪtəzəv/ is an example of…`,options:[`catenation / linking a consonant to a following vowel`,`elision`,`assimilation`,`word stress`],answer:0,explain:`A final consonant links onto the next vowel — catenation (C+V linking).`},
+{q:`When you are unsure if an -ing word is a gerund or a present participle, you should…`,options:[`call it an "-ing form"`,`always call it a gerund`,`always call it a present participle`,`leave it unlabelled`],answer:0,explain:`Cambridge accepts "-ing form" when the function is uncertain. Guessing wrongly between gerund and participle loses marks.`},
+{q:`Which best describes <b>anaphoric</b> reference?`,options:[`refers back to something already mentioned`,`refers forward to something coming later`,`refers to the world outside the text`,`refers to nothing in particular`],answer:0,explain:`Anaphoric looks back; cataphoric looks forward; exophoric points outside the text.`},
+{q:`A genre with passive voice, hedging and nominalisation is most likely…`,options:[`an academic essay`,`a recipe`,`a conversation transcript`,`an advertisement`],answer:0,explain:`Objectivity through passive, hedging and nominalisation marks academic writing.`},
+{q:`Why use the passive in a biography sentence like "he was commissioned"?`,options:[`it keeps the subject as the focus and the agent is not important`,`it is more exciting`,`it shows the future`,`it is informal`],answer:0,explain:`The passive foregrounds the subject and downplays an unknown or unimportant agent.`},
+{q:`"the" before a unique, shared-knowledge noun is labelled…`,options:[`definite article, used because the noun is unique / shared knowledge`,`zero article`,`indefinite article`,`a preposition`],answer:0,explain:`That is the standard FORM-plus-reason label for the definite article.`},
+{q:`Which is a Cambridge precision point?`,options:[`Say "Past participle", not "third form of the verb"`,`Always write phonology in plain letters`,`Gerund and infinitive are the same`,`Schwa and weak form mean the same thing`],answer:0,explain:`Use "Past participle". A weak form is not the same as schwa (schwa is a single phoneme).`},
+{q:`A non-defining relative clause needs…`,options:[`a comma before it, because it gives extra, non-essential information`,`no comma, because it is essential`,`a full stop`,`a question mark`],answer:0,explain:`Non-defining clauses add extra information and take a comma; defining clauses are essential and take none.`}
+]
+},
+/* ===== SECTION 4: PAPER 2 TASK 1 ===== */
+{
+id:'p2t1', code:'Paper 2 · Task 1', title:'Evaluating a Test (Point + Application)', color:'var(--p1)', badge:'P1',
+formula:`POINT → APPLICATION &nbsp;•&nbsp; every point names what learners or the teacher gain or lose`,
+golden:[
+`Give both positive and negative points.`,
+`Every point links to an <b>application</b>: what happens for learners or the teacher.`,
+`Weave the testing term <b>into</b> the point, never use it as a heading.`,
+`Start applications with "The learners will…" or "The teacher will…".`,
+`Name who benefits (or loses) and how.`],
+warn:[
+`<span class="lh"></span>Laying answers out in columns or two separate sections.`,
+`Using terms like "content validity" or "reliability" as a heading.`,
+`A point with no application attached.`,
+`Forgetting to say who gains or loses and how.`],
+flashcards:[
+{front:`The required structure for every Task 1 point?`,tag:'the core rule',back:`<b>POINT → APPLICATION.</b> State a feature of the test (with the testing term woven in), then say what happens for the learners or the teacher as a result.<div class="ex">POINT: The instructions are clear and an example is given. APPLICATION: The learners will know what to do and perform to the best of their abilities.</div>`},
+{front:`What is a <b>placement</b> vs <b>diagnostic</b> test?`,tag:'test types',back:`<ul><li><b>Placement</b>: to place learners in the correct level / class; tests general ability.</li><li><b>Diagnostic</b>: to identify strengths and weaknesses so the teacher can plan the course / syllabus.</li></ul>`},
+{front:`Progress vs achievement vs proficiency test?`,tag:'test types',back:`<ul><li><b>Progress</b>: what has been learnt so far; reflects recent teaching.</li><li><b>Achievement</b>: what has been learnt by the end of the course; based on the syllabus.</li><li><b>Proficiency</b>: overall ability regardless of any course (IELTS, Cambridge Main Suite).</li></ul>`},
+{front:`Formative vs summative assessment?`,tag:'test types',back:`<ul><li><b>Formative</b>: taken during a course to inform ongoing teaching decisions.</li><li><b>Summative</b>: taken at the end to summarise what has been learnt.</li></ul>`},
+{front:`The kinds of <b>validity</b> and how to mention them?`,tag:'properties',back:`<ul><li><b>Face</b>: looks like a proper test → gives learners faith.</li><li><b>Content</b>: covers what was taught → prompts include the language studied.</li><li><b>Construct</b>: tests the underlying skill → a direct test of listening, not memory.</li><li><b>Predictive</b>: results predict future performance.</li></ul>`},
+{front:`Reliability, scorer reliability and practicality?`,tag:'properties',back:`<ul><li><b>Reliability</b>: gives consistent results → objective marking scheme.</li><li><b>Scorer reliability</b>: different markers give the same score.</li><li><b>Practicality</b>: feasible to administer → short and easy to mark.</li></ul>`},
+{front:`Washback / backwash and authenticity?`,tag:'properties',back:`<ul><li><b>Washback</b>: the effect the test has on teaching and learning → if learners know the format they prepare appropriately (positive washback).</li><li><b>Authenticity</b>: reflects real-world language use → mirrors what learners meet outside class.</li></ul>`},
+{front:`Direct, indirect, integrative and discrete-item tests?`,tag:'properties',back:`<ul><li><b>Direct</b>: reflects the actual task (writing test = writing).</li><li><b>Indirect</b>: tests underlying skills (MCQ grammar to test writing).</li><li><b>Integrative</b>: combines skills (cloze, dictation, role-play).</li><li><b>Discrete-item</b>: one item at a time (gap-fill).</li></ul>`},
+{front:`Strong <b>positive points</b> you can reuse?`,tag:'positive bank',back:`<ul><li>The instructions are clear and an example is given.</li><li>The task type is familiar and recognisable.</li><li>It is a direct test of the learners' listening / writing.</li><li>The prompts allow learners to use the language studied, so the test has content validity.</li><li>The marking is objective, ensuring scorer reliability.</li></ul>`},
+{front:`<b>Positive applications</b> — what learners and teachers gain?`,tag:'positive bank',back:`<ul><li>Learners: will feel motivated, will have faith in the test, will know what to do, can perform to the best of their abilities.</li><li>Teacher: gets reliable information about progress, can plan future lessons, marking is efficient.</li></ul>`},
+{front:`Common <b>negative points</b>?`,tag:'negative bank',back:`<ul><li>It only tests one listening sub-skill.</li><li>The tapescript lacks features of spoken language.</li><li>Learners can avoid the language they studied.</li><li>The marking is subjective; scorer reliability may be low.</li><li>The test is too short to be reliable.</li><li>Hearing the recording twice does not reflect real life.</li></ul>`},
+{front:`<b>Negative applications</b> — what learners and teachers lose?`,tag:'negative bank',back:`<ul><li>Learners: may not be motivated, may not trust the results, may be hindered by the format.</li><li>Teacher: gets limited or inaccurate data, cannot diagnose abilities, results may not be reliable.</li></ul>`}
+],
+quiz:[
+{q:`A test designed to place learners into the right level or class is a…`,options:[`placement test`,`diagnostic test`,`achievement test`,`aptitude test`],answer:0,explain:`Placement tests sort learners into the correct level by testing general ability.`},
+{q:`A test that identifies strengths and weaknesses so the teacher can plan the course is…`,options:[`diagnostic`,`proficiency`,`summative`,`placement`],answer:0,explain:`Diagnosis pinpoints what to teach; that is a diagnostic test.`},
+{q:`"The marking scheme is objective so results are consistent" describes…`,options:[`reliability`,`authenticity`,`face validity`,`washback`],answer:0,explain:`Consistent results from objective marking is reliability (and scorer reliability).`},
+{q:`Cambridge says you should NOT…`,options:[`use a testing term such as "reliability" as a heading`,`give negative points`,`mention the teacher`,`link a point to an application`],answer:0,explain:`Weave the term into the point. Headings like "Reliability" are penalised, as is laying out in columns.`},
+{q:`Every point in Task 1 must be linked to…`,options:[`an application: what learners or the teacher gain or lose`,`a coursebook page`,`a methodologist's name`,`a phonemic transcription`],answer:0,explain:`Point then Application is the required structure.`},
+{q:`A test that reflects real-world language use has high…`,options:[`authenticity`,`practicality`,`predictive validity`,`reliability`],answer:0,explain:`Matching real-world use is authenticity.`},
+{q:`"If learners know they will be tested this way, they prepare appropriately." This is…`,options:[`positive washback / backwash`,`construct validity`,`scorer reliability`,`a fresh start`],answer:0,explain:`The effect of the test on how people teach and learn is washback.`},
+{q:`A writing test that actually requires writing is a…`,options:[`direct test`,`indirect test`,`discrete-item test`,`aptitude test`],answer:0,explain:`When the test mirrors the real task it is a direct test.`},
+{q:`Which is a well-formed POSITIVE point?`,options:[`The prompts allow learners to use the language studied, so the test has content validity.`,`Content validity.`,`The test is good.`,`Validity: yes.`],answer:0,explain:`The term is woven into a full point. The others are bare headings or vague.`},
+{q:`A proficiency test measures…`,options:[`overall ability regardless of any particular course`,`only this term's syllabus`,`readiness before instruction`,`progress during a single unit`],answer:0,explain:`Proficiency (IELTS, Cambridge Main Suite) is course-independent overall ability.`},
+{q:`A typical negative point about a discussion task is…`,options:[`stronger learners dominate and weaker ones say little, lowering reliability`,`the instructions are clear`,`it is a direct test of speaking`,`it has positive washback`],answer:0,explain:`Uneven participation reduces how reliably the task measures each learner.`},
+{q:`Applications should begin with…`,options:[`"The learners will…" or "The teacher will…"`,`"Content validity is…"`,`"In conclusion…"`,`"The rubric says…"`],answer:0,explain:`Name who benefits or loses and how, starting with the learners or the teacher.`}
+]
+},
+/* ===== SECTION 5: PAPER 2 TASK 2 ===== */
+{
+id:'p2t2', code:'Paper 2 · Task 2', title:'Purposes, Combinations & Assumptions', color:'var(--p2)', badge:'P2',
+formula:`(a) Purpose = "to + infinitive" &nbsp;•&nbsp; (b) Combination = "extends focus to…" &nbsp;•&nbsp; (c) ASSUMPTION + REASON + EXERCISE`,
+golden:[
+`Identify the lesson type first (grammar / lexis / function / skill).`,
+`Every purpose starts with <b>"to + infinitive"</b> and names WHAT (the TL, sub-skill or form).`,
+`Combinations use "extends focus to…", "moves from… to…", "provides freer practice of…".`,
+`Each assumption uses the layout <b>ASSUMPTION → REASON → EXERCISE</b>.`,
+`Identify SIX <b>different</b> assumptions, each tied to a specific exercise.`],
+warn:[
+`<span class="lh"></span>Listing pre-learnt assumptions without showing the exercise embodies them.`,
+`Purposes that just say "to practise" with no WHAT.`,
+`Six variations of the same assumption rather than six different ones.`,
+`Generic claims (integrating skills, activating schemata) not justified by this material.`],
+flashcards:[
+{front:`The three parts of Task 2, and the layout for (c)?`,tag:'the core rule',back:`<ul><li>(a) Purpose of each exercise</li><li>(b) How the exercises combine</li><li>(c) Six key assumptions about language learning</li></ul>Assumption layout: <b>ASSUMPTION → REASON → EXERCISE</b>. This is the highest-mark task.`},
+{front:`Cambridge's preferred <b>purpose verbs</b> (all "to + …")?`,tag:'part a',back:`<ul><li>to introduce, to present, to provide, to give, to focus on</li><li>to check, to test, to assess, to contextualise, to scaffold</li><li>to consolidate, to recycle, to extend, to highlight</li><li>to elicit, to generate, to expose, to practise, to model</li></ul>`},
+{front:`Purposes of a <b>lead-in / warmer</b>?`,tag:'part a · stage',back:`<ul><li>to generate interest in the topic</li><li>to set the context for the TL</li><li>to activate (relevant) schemata</li><li>to create a need for the target language</li><li>to relax learners and create rapport</li><li>to recycle previously taught language</li></ul>`},
+{front:`Purposes of a <b>controlled practice</b> stage?`,tag:'part a · stage',back:`<ul><li>to give controlled / written practice of the TL</li><li>to focus on form / spelling / pronunciation</li><li>to build accuracy before fluency</li><li>to consolidate the form-meaning link</li></ul>`},
+{front:`Purposes of a <b>freer practice / production</b> stage?`,tag:'part a · stage',back:`<ul><li>to stage the production of the TL</li><li>to encourage personalised, creative use</li><li>to provide a context where learners use the TL meaningfully</li><li>to give scaffolding / a possible framework</li></ul>`},
+{front:`Purposes specific to a <b>reading</b> lesson?`,tag:'part a · skill',back:`<ul><li>to activate schemata before reading</li><li>to predict content from title / pictures</li><li>to develop reading for gist (top-down)</li><li>for specific information (scanning) / for detail</li><li>to provide a text-as-model for writing</li></ul>`},
+{front:`Purposes specific to a <b>writing</b> lesson?`,tag:'part a · skill',back:`<ul><li>to raise awareness of the genre / conventions</li><li>to analyse a model text</li><li>to generate and organise ideas before writing</li><li>to draft, then redraft using feedback</li><li>to develop self- and peer-editing skills</li></ul>`},
+{front:`Purposes specific to a <b>pronunciation</b> lesson?`,tag:'part a · skill',back:`<ul><li>to raise awareness of a pronunciation feature</li><li>to develop discrimination of phonemes (minimal pairs)</li><li>to focus on word stress / sentence stress / weak forms</li><li>to focus on connected speech (linking, elision, intrusion)</li><li>to give controlled drilling for automaticity</li></ul>`},
+{front:`Cambridge's phrasings for <b>how exercises combine</b> (b)?`,tag:'part b',back:`<ul><li>extends focus to…</li><li>moves the focus from written to spoken</li><li>gives freer practice of the TL after controlled practice in [X]</li><li>provides a change of interaction pattern / pace</li><li>maintains the context established in [X]</li><li>further checks / consolidates the form or meaning</li></ul>`},
+{front:`Common <b>combination moves</b> (from → to)?`,tag:'part b',back:`<ul><li>Receptive → Productive</li><li>Controlled written → freer oral</li><li>Recognition → Production</li><li>Whole-class → pair / group</li><li>Form focus → meaning focus → pronunciation</li><li>Familiar context → personalised context</li></ul>`},
+{front:`Assumptions ① to ④ (the early ones)?`,tag:'18 golden',back:`<ul><li>① Familiar topic helps relevance / motivation / schemata</li><li>② Learners need the TL in full context (meaning is clear)</li><li>③ Test-Teach-Test: build on what learners know</li><li>④ Meaning, Form, Pronunciation in that order</li></ul>`},
+{front:`Assumptions ⑤ to ⑨?`,tag:'18 golden',back:`<ul><li>⑤ Compare / contrast confusing items (prevents fossilisation)</li><li>⑥ Pronunciation awareness (recognise it outside class)</li><li>⑦ Pronunciation practice / drilling (automaticity, chunking)</li><li>⑧ Cognitive engagement / challenge aids retention</li><li>⑨ Scaffolding step-by-step builds confidence and accuracy</li></ul>`},
+{front:`Assumptions ⑩ to ⑬?`,tag:'18 golden',back:`<ul><li>⑩ Visuals save time, aid memory, clarify meaning</li><li>⑪ Recognition before production (useful scaffolding)</li><li>⑫ Chunks / formulaic language aid fluency and confidence</li><li>⑬ Discourse-level focus (organisation, cohesion above sentence level)</li></ul>`},
+{front:`Assumptions ⑭ to ⑱?`,tag:'18 golden',back:`<ul><li>⑭ Style / register awareness (differs across cultures)</li><li>⑮ Modelling before a task gives confidence</li><li>⑯ Written record aids review and independence</li><li>⑰ Simulation / role-play reflects real life</li><li>⑱ Accuracy before fluency (controlled → freer)</li></ul>`},
+{front:`Useful <b>bonus</b> assumptions for variety?`,tag:'bonus',back:`<ul><li>Receptive → productive (mirrors L1, reduces stress)</li><li>Personalisation aids retention</li><li>Noticing is a prerequisite for learning (Schmidt)</li><li>Guided discovery / inductive deepens processing</li><li>Information gap creates real communication</li><li>Recycling / spaced repetition aids retention</li></ul>`},
+{front:`Which assumptions does a <b>lead-in with pictures</b> embody?`,tag:'quick lookup',back:`<ul><li>Familiar topic motivates (①)</li><li>Activating schemata aids comprehension</li><li>Visuals appeal (⑩)</li></ul>`},
+{front:`Which assumptions does a <b>pair role-play</b> embody?`,tag:'quick lookup',back:`<ul><li>Simulation / real-life tasks (⑰)</li><li>Role-play distance (㉒)</li><li>Collaborative learning (㉓)</li><li>Fluency / freer practice (⑱)</li></ul>`},
+{front:`Which assumptions does <b>drilling</b> embody?`,tag:'quick lookup',back:`<ul><li>Pronunciation practice (⑦)</li><li>Chunks / formulaic language (⑫)</li><li>Automaticity</li></ul>`},
+{front:`Which assumptions does a <b>guided-discovery rule task</b> embody?`,tag:'quick lookup',back:`<ul><li>Cognitive engagement (⑧)</li><li>Noticing (㉕)</li><li>Inductive / guided discovery (㉖)</li></ul>`},
+{front:`Cambridge's warning about "pre-learnt" assumptions?`,tag:'do not just list',back:`Claims like integrating skills, activating schemata, personalisation, collaborative learning, guided discovery, noticing, written record, chunks, context, visuals and PPP are seen as <b>memorised</b> unless you show the specific exercise embodies them and explain HOW.`}
+],
+quiz:[
+{q:`Every purpose statement in part (a) must begin with…`,options:[`"to + infinitive"`,`"It is helpful to…"`,`"The learners will…"`,`"extends focus to…"`],answer:0,explain:`Purposes start with "to + infinitive" (to present, to focus on, to provide…). "It is helpful to" begins an assumption; "extends focus to" begins a combination.`},
+{q:`Which is the correct layout for an assumption in part (c)?`,options:[`ASSUMPTION → REASON → EXERCISE`,`POINT → APPLICATION`,`Criterion → Point → Example`,`Feature → Example`],answer:0,explain:`Task 2(c) needs the assumption, the reason it helps learning, and the exercise it refers to.`},
+{q:`A lead-in using pictures most directly embodies which assumption?`,options:[`It is helpful to use a familiar topic and visuals`,`Accuracy before fluency`,`Test-Teach-Test`,`Discourse-level focus`],answer:0,explain:`Lead-ins activate schemata and use visuals to motivate and clarify.`},
+{q:`Choral and individual drilling embodies which assumption?`,options:[`Learners need controlled pronunciation practice / repetition`,`Learners need a written record`,`Genuine communication needs an information gap`,`Style awareness`],answer:0,explain:`Drilling is about repetition, accuracy and automaticity (and chunks).`},
+{q:`Which combination phrasing does Cambridge prefer in part (b)?`,options:[`extends the focus to pronunciation after the focus on form`,`the next exercise is also good`,`then they do another task`,`this is exercise three`],answer:0,explain:`Use phrasings such as "extends focus to…" and "moves from… to…".`},
+{q:`A guided-discovery rule task embodies which cluster of assumptions?`,options:[`cognitive engagement, noticing, inductive approach`,`visuals, written record, modelling`,`role distance, collaboration, simulation`,`scoring reliability, practicality`],answer:0,explain:`Working rules out engages learners, requires noticing and is inductive.`},
+{q:`Why does Cambridge warn against just listing assumptions?`,options:[`unless you show the exercise embodies them, they look pre-learnt`,`there is no time to write them`,`they are not on the syllabus`,`they are always wrong`],answer:0,explain:`Generic assumptions count only when you tie them to the specific exercise and explain how.`},
+{q:`Part (c) asks for how many assumptions, and they must be…`,options:[`six different assumptions, each tied to an exercise`,`three, all about pronunciation`,`as many as possible, repeated`,`one detailed assumption`],answer:0,explain:`Six genuinely different assumptions, each linked to a specific exercise.`},
+{q:`Which purpose is correctly written?`,options:[`to give controlled written practice of the target language`,`practice`,`the learners enjoy it`,`good for fluency`],answer:0,explain:`It starts with "to + infinitive" and names WHAT is practised.`},
+{q:`Moving from a reading text to a follow-up discussion is a combination of…`,options:[`receptive to productive, integrating skills`,`form to spelling`,`drilling to dictation`,`summative to formative`],answer:0,explain:`Reading (receptive) into speaking (productive) integrates skills.`},
+{q:`The MFP assumption (④) sequences a language item as…`,options:[`meaning first, form second, pronunciation third`,`pronunciation, then form, then meaning`,`form only`,`meaning and form together, no pronunciation`],answer:0,explain:`Really "knowing" an item means meaning, then form, then pronunciation.`},
+{q:`A role-play in pairs is valued partly because of role-play distance, meaning…`,options:[`learners find it less intimidating to speak as a character`,`it is faster to mark`,`it tests reading`,`it needs no preparation ever`],answer:0,explain:`Taking on a role lets learners say things they may not personally hold, lowering anxiety.`},
+{q:`"to activate schemata" without justification is risky because…`,options:[`Cambridge may treat it as a memorised, pre-learnt point`,`it is grammatically wrong`,`schemata is misspelled`,`it belongs in Paper 1`],answer:0,explain:`Show how this exact exercise activates schemata, or it reads as generic.`}
+]
+}
+]};
+buildHome(); refreshXP();
+</script>
+</body>
+</html>
